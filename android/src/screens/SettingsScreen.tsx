@@ -82,7 +82,6 @@ function L(fr: string, en: string): string { return __isFr ? fr : en; } // hoist
 // RadioButton text).
 const MAP_PROVIDER_OPTIONS: { provider: MapProvider; label: () => string }[] = [
   { provider: 'ign',     label: () => t.mapProviderIgnLabel },
-  { provider: 'osm',     label: () => t.mapProviderOsmLabel },
   { provider: 'cyclosm', label: () => t.mapProviderCyclosmLabel },
 ];
 
