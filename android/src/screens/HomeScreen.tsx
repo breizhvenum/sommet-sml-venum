@@ -1100,8 +1100,8 @@ export default function HomeScreen() {
     { id: 'activities', label: t.viewActivities, icon: 'list', onPress: () => navigation.navigate('LogList'), group: 'training' },
     // Totals + Calendar (2026-08-29, desktop parity): activity-analytics views, always reachable
     // (read the local activity DB, no watch needed) - like the desktop nav.
-    { id: 'totals', label: 'Totaux', icon: 'chart', onPress: () => navigation.navigate('Totals') },
-    { id: 'calendar', label: 'Calendrier', icon: 'calendar', onPress: () => navigation.navigate('Calendar') },
+    { id: 'totals', label: L('Totaux', 'Totals'), icon: 'chart', onPress: () => navigation.navigate('Totals') },
+    { id: 'calendar', label: L('Calendrier', 'Calendar'), icon: 'calendar', onPress: () => navigation.navigate('Calendar') },
     // (The separate "Route" planner item is gone: Routes opens the one Routes screen, whose
     // "Open planner" leads to it - desktop parity, André 2026-09-29.)
     // Offline maps lives in Settings > Maps (desktop parity — moved out of the main menu,
@@ -1148,7 +1148,7 @@ export default function HomeScreen() {
     // Shown when either switch is on (Intervals = the builder, App Zone = the catalog), like the
     // desktop's NavRail (2026-10-22).
     ...((expFeatures.intervals || expFeatures.appZone) && connected && deviceType === 'ambit' && !isKailash(ambitInfo) && !isTraverse(ambitInfo) && !isAmbit12(ambitInfo)
-      ? [{ id: 'apps', label: 'Applis', icon: 'apps' as const, onPress: () => navigation.navigate('Apps') }]
+      ? [{ id: 'apps', label: L('Applis', 'Apps'), icon: 'apps' as const, onPress: () => navigation.navigate('Apps') }]
       : []),
     ...(expFeatures.smartSensor
       ? [{ id: 'smartSensor', label: t.experimentalSmartSensor, icon: 'link' as const, onPress: () => navigation.navigate('SmartSensor'), group: 'adv' as const }]
@@ -1186,13 +1186,13 @@ export default function HomeScreen() {
     // (the 10-tap easter egg was retired 2026-08-29, matching the desktop). `emberUnlocked` is
     // that persisted opt-in flag - the storage key is unchanged, so an already-on install keeps it.
     ...(racePlanOn
-      ? [{ id: 'racePlan', label: 'Plan de course', icon: 'route' as const, onPress: () => navigation.navigate('RacePlan'), group: 'training' as const }]
+      ? [{ id: 'racePlan', label: L('Plan de course', 'Race plan'), icon: 'route' as const, onPress: () => navigation.navigate('RacePlan'), group: 'training' as const }]
       : []),
     ...(emberUnlocked
       ? [{ id: 'ember', label: 'Ember', icon: 'ember' as const, onPress: () => navigation.navigate('Ember'), group: 'training' as const }]
       : []),
     { id: 'health', label: L('Santé', 'Health'), icon: 'health' as const, onPress: () => navigation.navigate('Health'), group: 'training' as const },
-    { id: 'weight', label: 'Poids', icon: 'weight' as const, onPress: () => navigation.navigate('Weight'), group: 'training' as const },
+    { id: 'weight', label: L('Poids', 'Weight'), icon: 'weight' as const, onPress: () => navigation.navigate('Weight'), group: 'training' as const },
     { id: 'settings', label: t.settingsTitle, icon: 'settings', onPress: () => navigation.navigate('Settings') },
   ];
   // Same order as the desktop rail (NavRail.qml is the baseline - André, 2026-09-29: "the rest should
